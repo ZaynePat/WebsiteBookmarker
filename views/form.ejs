@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= item.id ? 'Edit' : 'Add' %> Item</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <span class="badge">Add</span>
+        <div>
+          <h1><%= item.id ? 'Edit' : 'Add' %> Item</h1>
+          <p class="lead">Update the details and keep the list tidy.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/dashboard">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="panel form-card">
+      <form action="<%= action %>" method="POST" onsubmit="handleSubmit(event)">
+        <div class="form-field">
+          <label for="name">Website name</label>
+          <input id="name" type="text" name="name" value="<%= item.name || '' %>" placeholder="Enter a Website Name" required />
+        </div>
+
+        <div class="form-field">
+          <label for="url">Primary Website URL</label>
+          <input id="url" type="url" name="url" value="<%= item.url || '' %>" placeholder="https://example.com/path" />
+        </div>
+
+        <div class="form-field">
+          <label for="urls">Additional URLs (one per line or comma-separated)</label>
+          <textarea id="urls" name="urls" rows="4" placeholder="https://example.org\nhttps://another.example/path"><%= item.urlsText || '' %></textarea>
+        </div>
+        <div class="form-row">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn btn-ghost" href="/dashboard">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      function handleSubmit(event) {
+        console.log('[Form] Submit event triggered');
+        console.log('[Form] Form data:', {
+          name: document.getElementById('name').value,
+          url: document.getElementById('url').value,
+          action: '<%= action %>'
+        });
+        // Allow form to proceed with normal submission
+      }
+    </script>
+
+
+
+
+  </div>
+</body>
+</html>

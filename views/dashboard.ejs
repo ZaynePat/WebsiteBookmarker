@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <span class="badge">Website Bookmark</span>
+        <div>
+          <h1>Dashboard</h1>
+          <p class="lead">Track your favorite websites with ease.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/dashboard/add">Add Item</a>
+        <a class="btn btn-ghost" href="/dashboard">Refresh</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="list">
+        <% if (items.length === 0) { %>
+          <div class="empty">Nothing here yet. Start by adding your first item.</div>
+        <% } %>
+
+        <% items.forEach(function(item) { %>
+          <div class="list-item">
+            <div>
+              <div class="item-name"><%= item.name %></div>
+              <% if (item.url) { %>
+                <div class="lead" style="margin:4px 0 0; color: var(--muted); font-size: 14px;">
+                  <a href="<%= item.url %>" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Visit</a>
+                  · <span><%= item.url %></span>
+                </div>
+              <% } %>
+
+              <% if (item.urls && item.urls.length > 0) { %>
+                <div class="lead" style="margin:6px 0 0; color: var(--muted); font-size: 14px;">
+                  <span>Additional URLs:</span>
+                  <ul style="margin:8px 0 0; padding-left:18px;">
+                    <% item.urls.forEach(function(u) { %>
+                      <li>
+                        <a href="<%= u.url %>" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Open</a>
+                        · <span><%= u.url %></span>
+                      </li>
+                    <% }) %>
+                  </ul>
+                </div>
+              <% } %>
+            </div>
+            <div class="item-actions">
+              <a class="btn btn-ghost" href="/dashboard/edit/<%= item.id %>">Edit</a>
+              <form action="/dashboard/delete/<%= item.id %>" method="POST">
+                <button class="btn btn-danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
